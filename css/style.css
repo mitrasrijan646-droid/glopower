@@ -2098,11 +2098,110 @@ RIGHT ENGINEER IMAGE
 .clntsctn .clientSwiper .swiper-slide img{width:100%; transition:0.5s ease;}
 .clntsctn .clientSwiper .swiper-slide:hover img{ transform:none;}
 .clntsctn .swiper-pagination-bullets .swiper-pagination-bullet{background:#0039a3;}
+.client-slider-wrap{
+    position:relative;
+    padding:0 30px;          /* room for arrows so they don't overlap logos */
+}
+.clntsctn .clientSwiper .swiper-wrapper{ transition-timing-function:linear !important;}
+.client-nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1.5px solid #0048cf;
+    background:#fff;
+    color:#0048cf;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:5;
+    padding:0;
+    transition:background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.client-prev{left:-5px;}
+.client-next{right:-5px;}
+
+.client-nav:hover{
+    background:#0048cf;
+    color:#fff;
+    transform:translateY(-50%) scale(1.1);
+}
+.client-nav:active{
+    background:#ffc100;
+    border-color:#ffc100;
+    color:#003399;
+    transform:translateY(-50%) scale(.95);
+}
+.client-nav.swiper-button-disabled{
+    opacity:.35;
+    cursor:default;
+}
+/* ── Client slider: existing ── */
+.clntsctn .clientSwiper .swiper-slide{overflow:visible;}
+.clntsctn .clientSwiper .swiper-slide img{width:100%; transition:0.5s ease;}
+.clntsctn .clientSwiper .swiper-slide:hover img{transform:none;}
+
+/* ── Client slider: arrows (new) ── */
+.clntsctn .client-slider-wrap{
+    position:relative;
+    padding:0 30px;
+}
+.clntsctn .client-nav{
+    position:absolute;
+    top:65%;
+    transform:translateY(-50%);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1.5px solid #0048cf;
+    background:#fff;
+    color:#0048cf;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:5;
+    padding:0;
+    transition:background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.clntsctn .client-prev{left:-20px;}
+.clntsctn .client-next{right:-20px;}
+
+.clntsctn .client-nav:hover{
+    background:#0048cf;
+    color:#fff;
+    transform:translateY(-50%) scale(1.1);
+}
+.clntsctn .client-nav:active{
+    background:#ffc100;
+    border-color:#ffc100;
+    color:#003399;
+    transform:translateY(-50%) scale(.95);
+}
+.clntsctn .client-nav.swiper-button-disabled{
+    opacity:.35;
+    cursor:default;
+}
 .clntsctn .clntsctn-mobile{
 	display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap:20px;
 	margin-top:40px;
+}
+.clntsctn .client-viewport{overflow:hidden;}
+.clntsctn .client-track{display:flex; will-change:transform;}
+.clntsctn .client-slide{
+    flex:0 0 20%;              /* 5 logos at a time */
+    padding:0 5px;
+    box-sizing:border-box;
+}
+.clntsctn .client-slide img{width:100%; display:block;}
+
+@media (max-width:1199px){
+    .clntsctn .client-slide{flex-basis:33.3333%;}   /* 3 logos on tablets */
 }
 .clntsctn .clntsctn-mobile img{margin:0 auto; width:auto; display:table;}
 .fuelcntnr{

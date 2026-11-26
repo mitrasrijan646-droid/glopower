@@ -32,7 +32,7 @@
     position: relative; 
 	z-index:0;
     padding:0;
-    margin-top:35vh;
+    margin:20vh 0 8vh;
     width:75%;
   }
   .eyebrow {
@@ -92,7 +92,7 @@
   }
   .tab-item {
     flex:1;
-    padding: 25px 0;
+    padding:25px 10px;
     cursor:pointer;
     transition: opacity 0.25s;
     font-size:16px;
@@ -103,13 +103,21 @@
   .tab-item:hover { opacity:0.9;}
   .tab-item.active { opacity:1; }
   .tab-num { display:block; font-size:15px; color:#e8a93a; letter-spacing:0; margin-bottom:5px; font-weight:400; }
-
+  .tab-item div{padding:10px 0; position:relative;}
+  .tab-item div:before{
+		content:'';
+		position:absolute;
+		background: #e8a93a;
+		width: 100px;
+		height: 5px;
+  }
+  .tab-item div p{color:#FFF; margin-bottom:0; margin-top:15px;}
   .tabs-track {
     position:absolute; top:-1px; left:0; height:2px;
     background:#e8a93a;
     width:25%;
     transform: translateX(0);
-    opacity: 0; /* hidden until a tab is actually chosen */
+    opacity: 0;
     transition: transform 0.45s cubic-bezier(0.65,0,0.35,1), opacity 0.3s ease;
   }
   .tabs-track.visible { opacity: 1; }
@@ -157,11 +165,11 @@
 	.hero .banner-wrapper{min-height:80vh; justify-content:flex-end; padding-bottom: 30px;}
 	.tabs-list{grid-template-columns: 1fr 1fr; gap:12px; }
 	.hero-content h1 { font-size:30px; }
-	.hero-content{margin-top: 20vh;}
+	.hero-content{margin:15vh 0;}
   }
   @media (max-width:390px){
 	.hero .banner-wrapper{min-height:90vh;}
-	.hero-content{margin-top:15vh;}
+	.hero-content{margin:19vh 0;}
 	.hero-content a.dscvrbttnnew{margin-top:0; margin-bottom:20px;}
   }
   @media (prefers-reduced-motion: reduce) {
